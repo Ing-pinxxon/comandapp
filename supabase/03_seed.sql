@@ -49,20 +49,22 @@ with datos (categoria, nombre, precio, precio_combo, ingredientes, orden) as (
   -- Bebidas Coca-Cola
   ('Bebidas', 'Coca Cola pequeña de combo', 2000, null, array[]::text[], 1),
   ('Bebidas', 'Coca Cola pequeña original', 2500, null, array[]::text[], 2),
-  ('Bebidas', 'Coca Cola personal',         3500, null, array[]::text[], 3),
-  ('Bebidas', 'Coca Cola 1.5L',             6500, null, array[]::text[], 4),
-  ('Bebidas', 'Quatro 1.5L',                5000, null, array[]::text[], 5),
-  ('Bebidas', 'Sprite 1.5L',                5000, null, array[]::text[], 6),
-  ('Bebidas', 'Jugo Del Valle',             5000, null, array[]::text[], 7),
+  ('Bebidas', 'Coca Cola personal',         4000, null, array[]::text[], 3),
+  ('Bebidas', 'Coca Cola 1.5L',             7500, null, array[]::text[], 4),
+  ('Bebidas', 'Quatro personal',            4000, null, array[]::text[], 5),
+  ('Bebidas', 'Sprite personal',            4000, null, array[]::text[], 6),
+  ('Bebidas', 'Jugo Del Valle personal',    4000, null, array[]::text[], 7),
+  ('Bebidas', 'Quatro 1.5L',                6000, null, array[]::text[], 8),
+  ('Bebidas', 'Sprite 1.5L',                6000, null, array[]::text[], 9),
+  ('Bebidas', 'Jugo Del Valle 1.5L',        6000, null, array[]::text[], 10),
   -- Bebidas Postobón
-  ('Bebidas', 'Manzana pequeña',            1500, null, array[]::text[], 8),
-  ('Bebidas', 'Colombiana pequeña',         1500, null, array[]::text[], 9),
-  ('Bebidas', 'Pepsi pequeña',              1500, null, array[]::text[], 10),
-  ('Bebidas', 'Manzana 2.5L',               6000, null, array[]::text[], 11),
-  ('Bebidas', 'Colombiana 2.5L',            6000, null, array[]::text[], 12),
-  ('Bebidas', 'Pepsi 2.5L',                 6000, null, array[]::text[], 13),
+  ('Bebidas', 'Manzana 2.5L',               7000, null, array[]::text[], 11),
+  ('Bebidas', 'Colombiana 2.5L',            7000, null, array[]::text[], 12),
+  ('Bebidas', 'Pepsi 2.5L',                 7000, null, array[]::text[], 13),
+  ('Bebidas', 'Hit personal',               4000, null, array[]::text[], 14),
+  ('Bebidas', 'Hit familiar 1.5L',          6500, null, array[]::text[], 15),
   -- Adicionales
-  ('Adicionales', 'Porción de papas',       4000, null, array[]::text[], 1)
+  ('Adicionales', 'Porción de papas',       5000, null, array[]::text[], 1)
 )
 insert into productos (categoria_id, nombre, precio, precio_combo, ingredientes, orden)
 select c.id, d.nombre, d.precio, d.precio_combo, d.ingredientes, d.orden
