@@ -64,7 +64,7 @@ with datos (categoria, nombre, precio, precio_combo, ingredientes, orden) as (
   ('Bebidas', 'Hit personal',               4000, null, array[]::text[], 14),
   ('Bebidas', 'Hit familiar 1.5L',          6500, null, array[]::text[], 15),
   -- Adicionales
-  ('Adicionales', 'Porción de papas',       4000, null, array[]::text[], 1)
+  ('Adicionales', 'Porción de papas',       5000, null, array[]::text[], 1)
 )
 insert into productos (categoria_id, nombre, precio, precio_combo, ingredientes, orden)
 select c.id, d.nombre, d.precio, d.precio_combo, d.ingredientes, d.orden
