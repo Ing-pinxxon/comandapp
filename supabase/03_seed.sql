@@ -56,7 +56,7 @@ with datos (categoria, nombre, precio, precio_combo, ingredientes, orden) as (
   ('Bebidas', 'Jugo Del Valle personal',    4000, null, array[]::text[], 7),
   ('Bebidas', 'Quatro 1.5L',                6000, null, array[]::text[], 8),
   ('Bebidas', 'Sprite 1.5L',                6000, null, array[]::text[], 9),
-  ('Bebidas', 'Jugo Del Valle',             6000, null, array[]::text[], 10),
+  ('Bebidas', 'Jugo Del Valle 1.5L',        6000, null, array[]::text[], 10),
   -- Bebidas Postobón
   ('Bebidas', 'Manzana 2.5L',               7000, null, array[]::text[], 11),
   ('Bebidas', 'Colombiana 2.5L',            7000, null, array[]::text[], 12),
