@@ -7,9 +7,9 @@
 -- ---------- Categorías ----------
 insert into categorias (nombre, emoji, orden, lleva_icopor, permite_combo) values
   ('Hamburguesas', '🍔', 1, false, true),
-  ('Perros',       '🌭', 2, true,  false),
+  ('Perros',       '🌭', 2, true,  true),
   ('Salchipapas',  '🍟', 3, true,  false),
-  ('Sándwiches',   '🥪', 4, false, false),
+  ('Sándwiches',   '🥪', 4, false, true),
   ('Bebidas',      '🥤', 5, false, false),
   ('Adicionales',  '➕', 6, false, false)
 on conflict (nombre) do update set
@@ -21,30 +21,34 @@ on conflict (nombre) do update set
 with datos (categoria, nombre, precio, precio_combo, ingredientes, orden) as (
   values
   -- Hamburguesas (combo = +6.000: papas + Coca-Cola Cero)
-  ('Hamburguesas', 'Hamburguesa Tradicional', 11500, 17500,
+  ('Hamburguesas', 'Hamburguesa Tradicional', 11900, 17900,
      array['Queso','Cebolla Saboratto','Lechuga','Tomate','Papa ripio','Salsa de la casa'], 1),
-  ('Hamburguesas', 'Hamburguesa Especial', 15000, 21000,
+  ('Hamburguesas', 'Hamburguesa Especial', 15900, 21900,
      array['Queso','Cebolla Saboratto','Lechuga','Tomate','Papa ripio','Salsa de la casa','Jamón ahumado','Tocineta','Huevo de codorniz'], 2),
-  ('Hamburguesas', 'Hamburguesa Ranchera', 15000, 21000,
+  ('Hamburguesas', 'Hamburguesa Ranchera', 15900, 21900,
      array['Queso','Cebolla Saboratto','Lechuga','Tomate','Papa ripio','Salsa de la casa','Tocineta','Huevo de codorniz'], 3),
-  ('Hamburguesas', 'Hamburguesa Con Todo', 22000, 28000,
+  ('Hamburguesas', 'Hamburguesa Con Todo', 22900, 28900,
      array['Queso','Cebolla Saboratto','Lechuga','Tomate','Papa ripio','Salsa de la casa','Jamón ahumado','Tocineta','Huevo de codorniz'], 4),
-  -- Perros
-  ('Perros', 'Perro Caliente Tradicional', 9000, null,
+  ('Hamburguesas', 'Hamburguesa Doble', 18900, 24900,
+     array['Queso','Cebolla Saboratto','Lechuga','Tomate','Salsas','Jamón ahumado','Tocineta','Huevo de codorniz'], 5),
+  -- Perros (combo = precio + extra_combo)
+  ('Perros', 'Perro Caliente Tradicional', 9900, null,
      array['Queso doble crema','Cebolla Saboratto','Papa ripio','Salsa de la casa'], 1),
-  ('Perros', 'Perro Caliente Especial', 13000, null,
+  ('Perros', 'Perro Caliente Especial', 13900, null,
      array['Queso doble crema','Cebolla Saboratto','Papa ripio','Salsa de la casa','Jamón ahumado','Tocineta','Huevo de codorniz'], 2),
-  ('Perros', 'Perro Caliente Ranchero', 13000, null,
+  ('Perros', 'Perro Caliente Ranchero', 13900, null,
      array['Queso doble crema','Cebolla Saboratto','Papa ripio','Salsa de la casa','Tocineta'], 3),
   -- Salchipapas
-  ('Salchipapas', 'Salchipapa Tradicional', 10000, null,
+  ('Salchipapas', 'Salchipapa Tradicional', 10900, null,
      array['Queso','Huevo de codorniz','Salsa cheddar'], 1),
-  ('Salchipapas', 'Salchipapa Ranchera', 15000, null,
+  ('Salchipapas', 'Salchipapa Ranchera', 15900, null,
      array['Queso','Huevo de codorniz','Salsa cheddar','Tocineta'], 2),
-  ('Salchipapas', 'Salchipapa Doble', 22000, null,
+  ('Salchipapas', 'Salchipapa Doble', 22900, null,
      array['Queso','Huevo de codorniz','Salsa cheddar','Tocineta'], 3),
-  -- Sándwiches
-  ('Sándwiches', 'Sándwich con carne de hamburguesa', 12000, null,
+  ('Salchipapas', 'La suprema', 25900, null,
+     array['Salsas','Carne','Pollo','Queso','Huevos','Cebolla Caramelizada'], 4),
+  -- Sándwiches (combo = precio + extra_combo)
+  ('Sándwiches', 'Sándwich con carne de hamburguesa', 12900, null,
      array['Queso','Cebolla Saboratto','Lechuga','Tomate','Papa ripio','Salsa de la casa'], 1),
   -- Bebidas Coca-Cola
   ('Bebidas', 'Coca Cola pequeña de combo', 2000, null, array[]::text[], 1),
